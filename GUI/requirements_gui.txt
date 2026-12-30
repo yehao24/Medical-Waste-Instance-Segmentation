@@ -1,0 +1,19 @@
+PyQt5
+opencv-python
+numpy>=1.23.0,<=2.1.1
+pandas
+Pillow
+PyYAML
+matplotlib
+requests
+scipy
+tqdm
+psutil
+py-cpuinfo
+seaborn
+ultralytics-thop
+ultralytics
+
+# Install torch/torchvision separately to match the local CUDA driver.
+# For this workstation with CUDA 12.8:
+# pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128

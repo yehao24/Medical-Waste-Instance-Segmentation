@@ -1,0 +1,5 @@
+image_id,annotation_id,class_name,gt_area
+459,1465,cotton_swab,338155.629
+1338,4332,reagent_tube_cap,20687.891
+1082,3493,blade,3072.0
+1056,3425,plastic_medical_bag,258977.25

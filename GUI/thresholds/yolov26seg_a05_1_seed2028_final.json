@@ -1,0 +1,17 @@
+{
+  "threshold_schema_version": "1.0",
+  "threshold_version": "thresholds_yolov26seg_a05_1_seed2028_validation_v1",
+  "status": "frozen",
+  "bound_model_id": "yolov26seg_a05_1_seed2028",
+  "bound_checkpoint_sha256": "d9f928565f609e879c90e305525ce97ac060f3e9959b4a674cadd4d0b3557658",
+  "predict_floor": 0.06,
+  "review_threshold": 0.6,
+  "auto_threshold": 0.6,
+  "default_mode": "standard",
+  "threshold_ui_policy": "locked",
+  "class_filter_thresholds": {},
+  "class_auto_thresholds": {},
+  "selection_data": "validation only",
+  "selection_policy_id": "E4_a05_1_validation_selection_policy_v1",
+  "frozen_at_utc": "2026-08-12T13:51:44Z"
+}

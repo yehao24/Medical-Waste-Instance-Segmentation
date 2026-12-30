@@ -1,0 +1,41 @@
+{
+  "source_zip_sha256": "0d354e85adca8b0f1d94ca4a69a9a3ace35c005297b945d3fb2fd06040e0c5c8",
+  "source_zip_size_bytes": 11737283557,
+  "seed": 2026,
+  "attempts": 100,
+  "selected_attempt": 88,
+  "source_group_count": 1786,
+  "original_image_count": 2119,
+  "original_annotation_count": 7038,
+  "declared_category_count": 38,
+  "used_category_count": 37,
+  "ratios": {
+    "train": 0.8,
+    "val": 0.1,
+    "test": 0.1
+  },
+  "hco": {
+    "seed": 2026,
+    "source_train_images": 1691,
+    "duplicate_images": 1139,
+    "derived_train_images": 2830
+  },
+  "rtcp_lite": {
+    "seed": 2026,
+    "a01_train_images": 2830,
+    "generated_augmented_images": 424,
+    "generated_instances": 485,
+    "generated_by_class": {
+      "scalpel": 175,
+      "blade": 124,
+      "needle": 120,
+      "cotton_swab": 66
+    }
+  },
+  "manifest_sha256": {
+    "split_manifest.csv": "dcee7aa4908e3f0dfaa5f705e4aed61fe1df544b18db8802c5b1994969b81834",
+    "group_manifest.csv": "9fef3101379118358a49836ae3fd9dbc0bd33ed9c2e99681b6c8c5fbb1bae428",
+    "augmentation_manifest.csv": "2310cab8482268f6709911170adf9fbf109e62b4dc544c7a999d4fc006cc87eb",
+    "paste_manifest.csv": "595e0c8e0395c6e5e19db166dbaaa0bfd28cd9e382edde24e383b1326f2d5b20"
+  }
+}

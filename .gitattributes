@@ -1,0 +1,5 @@
+* -text
+# Keep byte-for-byte JSON and manifest hashes stable on Windows and Linux.
+*.py text eol=lf
+*.md text eol=lf
+*.ipynb text eol=lf

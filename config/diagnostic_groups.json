@@ -1,0 +1,64 @@
+{
+  "small_3": [
+    "blade",
+    "cotton_swab",
+    "needle"
+  ],
+  "transparent_core_3": [
+    "medical_infusion_bag",
+    "transferpettor_glass",
+    "transferpettor_plastic"
+  ],
+  "danger_high": [
+    "syringe",
+    "needle",
+    "blade",
+    "scalpel",
+    "Bloody_objects",
+    "Radioactive_objects",
+    "mercury_thermometer",
+    "covid_buffer",
+    "covid_buffer_box"
+  ],
+  "danger_medium": [
+    "medical_infusion_bag",
+    "transferpettor_glass",
+    "transferpettor_plastic",
+    "glass_bottle",
+    "reagent_tube",
+    "Electronic_thermometer",
+    "Oxygen_cylinder"
+  ],
+  "hard_classes": [
+    "covid_buffer",
+    "gauze",
+    "cotton_swab",
+    "blade",
+    "needle",
+    "medical_infusion_bag",
+    "Bloody_objects",
+    "harris_uni_core_cap",
+    "iodine_swab",
+    "tweezer_metal",
+    "tweezer_plastic",
+    "transferpettor_plastic"
+  ],
+  "danger_all": [
+    "Bloody_objects",
+    "Electronic_thermometer",
+    "Oxygen_cylinder",
+    "Radioactive_objects",
+    "blade",
+    "covid_buffer",
+    "covid_buffer_box",
+    "glass_bottle",
+    "medical_infusion_bag",
+    "mercury_thermometer",
+    "needle",
+    "reagent_tube",
+    "scalpel",
+    "syringe",
+    "transferpettor_glass",
+    "transferpettor_plastic"
+  ]
+}

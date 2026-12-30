@@ -1,0 +1,7 @@
+{
+  "default_conf": 0.25,
+  "low_conf_predict": 0.05,
+  "mode": "standard",
+  "class_thresholds": {}
+}
+

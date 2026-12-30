@@ -1,0 +1,224 @@
+[
+  {
+    "old_category_id": 1,
+    "new_coco_category_id": 1,
+    "new_yolo_class_id": 0,
+    "name": " syringe"
+  },
+  {
+    "old_category_id": 2,
+    "new_coco_category_id": 2,
+    "new_yolo_class_id": 1,
+    "name": "Bloody_objects"
+  },
+  {
+    "old_category_id": 3,
+    "new_coco_category_id": 3,
+    "new_yolo_class_id": 2,
+    "name": "Electronic_thermometer"
+  },
+  {
+    "old_category_id": 4,
+    "new_coco_category_id": 4,
+    "new_yolo_class_id": 3,
+    "name": "Mask"
+  },
+  {
+    "old_category_id": 5,
+    "new_coco_category_id": 5,
+    "new_yolo_class_id": 4,
+    "name": "N95"
+  },
+  {
+    "old_category_id": 6,
+    "new_coco_category_id": 6,
+    "new_yolo_class_id": 5,
+    "name": "Oxygen_cylinder"
+  },
+  {
+    "old_category_id": 7,
+    "new_coco_category_id": 7,
+    "new_yolo_class_id": 6,
+    "name": "Radioactive_objects"
+  },
+  {
+    "old_category_id": 8,
+    "new_coco_category_id": 8,
+    "new_yolo_class_id": 7,
+    "name": "bandage"
+  },
+  {
+    "old_category_id": 9,
+    "new_coco_category_id": 9,
+    "new_yolo_class_id": 8,
+    "name": "blade"
+  },
+  {
+    "old_category_id": 10,
+    "new_coco_category_id": 10,
+    "new_yolo_class_id": 9,
+    "name": "capsule"
+  },
+  {
+    "old_category_id": 11,
+    "new_coco_category_id": 11,
+    "new_yolo_class_id": 10,
+    "name": "cotton_swab"
+  },
+  {
+    "old_category_id": 12,
+    "new_coco_category_id": 12,
+    "new_yolo_class_id": 11,
+    "name": "covid_buffer"
+  },
+  {
+    "old_category_id": 13,
+    "new_coco_category_id": 13,
+    "new_yolo_class_id": 12,
+    "name": "covid_buffer_box"
+  },
+  {
+    "old_category_id": 14,
+    "new_coco_category_id": 14,
+    "new_yolo_class_id": 13,
+    "name": "covid_test_case"
+  },
+  {
+    "old_category_id": 15,
+    "new_coco_category_id": 15,
+    "new_yolo_class_id": 14,
+    "name": "drug_packaging"
+  },
+  {
+    "old_category_id": 16,
+    "new_coco_category_id": 16,
+    "new_yolo_class_id": 15,
+    "name": "gauze"
+  },
+  {
+    "old_category_id": 17,
+    "new_coco_category_id": 17,
+    "new_yolo_class_id": 16,
+    "name": "glass_bottle"
+  },
+  {
+    "old_category_id": 18,
+    "new_coco_category_id": 18,
+    "new_yolo_class_id": 17,
+    "name": "harris_uni_core"
+  },
+  {
+    "old_category_id": 19,
+    "new_coco_category_id": 19,
+    "new_yolo_class_id": 18,
+    "name": "harris_uni_core_cap"
+  },
+  {
+    "old_category_id": 20,
+    "new_coco_category_id": 20,
+    "new_yolo_class_id": 19,
+    "name": "iodine_swab"
+  },
+  {
+    "old_category_id": 21,
+    "new_coco_category_id": 21,
+    "new_yolo_class_id": 20,
+    "name": "medical_gloves"
+  },
+  {
+    "old_category_id": 22,
+    "new_coco_category_id": 22,
+    "new_yolo_class_id": 21,
+    "name": "medical_infusion_bag"
+  },
+  {
+    "old_category_id": 23,
+    "new_coco_category_id": 23,
+    "new_yolo_class_id": 22,
+    "name": "mercury_thermometer"
+  },
+  {
+    "old_category_id": 24,
+    "new_coco_category_id": 24,
+    "new_yolo_class_id": 23,
+    "name": "needle"
+  },
+  {
+    "old_category_id": 25,
+    "new_coco_category_id": 25,
+    "new_yolo_class_id": 24,
+    "name": "paperbox"
+  },
+  {
+    "old_category_id": 26,
+    "new_coco_category_id": 26,
+    "new_yolo_class_id": 25,
+    "name": "pill"
+  },
+  {
+    "old_category_id": 27,
+    "new_coco_category_id": 27,
+    "new_yolo_class_id": 26,
+    "name": "plastic_medical_bag"
+  },
+  {
+    "old_category_id": 28,
+    "new_coco_category_id": 28,
+    "new_yolo_class_id": 27,
+    "name": "plastic_medical_bottle"
+  },
+  {
+    "old_category_id": 29,
+    "new_coco_category_id": 29,
+    "new_yolo_class_id": 28,
+    "name": "reagent_tube"
+  },
+  {
+    "old_category_id": 30,
+    "new_coco_category_id": 30,
+    "new_yolo_class_id": 29,
+    "name": "reagent_tube_cap"
+  },
+  {
+    "old_category_id": 31,
+    "new_coco_category_id": 31,
+    "new_yolo_class_id": 30,
+    "name": "scalpel"
+  },
+  {
+    "old_category_id": 32,
+    "new_coco_category_id": 32,
+    "new_yolo_class_id": 31,
+    "name": "single_channel_pipette"
+  },
+  {
+    "old_category_id": 33,
+    "new_coco_category_id": 33,
+    "new_yolo_class_id": 32,
+    "name": "transferpettor_glass"
+  },
+  {
+    "old_category_id": 34,
+    "new_coco_category_id": 34,
+    "new_yolo_class_id": 33,
+    "name": "transferpettor_plastic"
+  },
+  {
+    "old_category_id": 35,
+    "new_coco_category_id": 35,
+    "new_yolo_class_id": 34,
+    "name": "tweezer_metal"
+  },
+  {
+    "old_category_id": 36,
+    "new_coco_category_id": 36,
+    "new_yolo_class_id": 35,
+    "name": "tweezer_plastic"
+  },
+  {
+    "old_category_id": 37,
+    "new_coco_category_id": 37,
+    "new_yolo_class_id": 36,
+    "name": "unguent"
+  }
+]

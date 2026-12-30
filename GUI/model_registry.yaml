@@ -1,0 +1,18 @@
+models:
+  - model_id: "yolov26seg_a05_1_seed2028"
+    display_name: "YOLOv26-seg A05-1（最终科研配置，seed 2028）"
+    active: true
+    status: "final"
+    path: "weights/A05_1_seed2028_best.pt"
+    model_type: "yolo26-seg"
+    imgsz: 1024
+    experiment_id: "A05_1_repair_grouped_small_danger_cp_lite_v1_seed2028"
+    seed: 2028
+    checkpoint_sha256: "d9f928565f609e879c90e305525ce97ac060f3e9959b4a674cadd4d0b3557658"
+    dataset_version: "medbin_repaired_37class_a05_1_small_danger_cp_lite_v1"
+    class_signature_sha256: "d489e6431ec4ee697317d2ad459442e95dcc5f6f36ca8f1040cd0e8007aa01dd"
+    mapping_id: "management_route_mapping_v1.1_final"
+    mapping_sha256: "da4b431b1436f12a0ecdcbe106fba170902d71290e5802c106059aa751e95bf5"
+    threshold_profile: "thresholds/yolov26seg_a05_1_seed2028_final.json"
+    threshold_profile_sha256: "f5b8b8c7687bf9d5200ac5986c6f6bb512869ce76cf6fc86ca07ec99b25f7bd3"
+    description: "Frozen research configuration selected using validation-only E4 policy; E1 is recorded as passed per the user's final decision."

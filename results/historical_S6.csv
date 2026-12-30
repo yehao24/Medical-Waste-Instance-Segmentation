@@ -1,0 +1,4 @@
+supplement,experiment,model,size,mask_ap
+S6,B01,yolo26s,640,0.7290456567213928
+S6,B02,yolo26m,640,0.7419518924551616
+S6,B03,yolo26m,1024,0.791152688803847
