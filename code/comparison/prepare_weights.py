@@ -10,14 +10,16 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 
 
-def prepare(item, source):
+def prepare(item, source, root=None):
+    if root is None:
+        root = HERE
     name = item["filename"]
-    if Path(name).name != name or not name.endswith(".pth"):
+    if Path(name).name != name or not name.endswith((".pth", ".pt")):
         raise ValueError("Invalid checkpoint filename in weight_manifest.json")
     if not source.is_file():
         raise ValueError("Supply a local checkpoint file")
-    target = HERE / "weights" / name
-    receipt = target.with_suffix(".pth.receipt.json")
+    target = root / "weights" / name
+    receipt = target.with_suffix(target.suffix + ".receipt.json")
     target.parent.mkdir(exist_ok=True)
     digest = hashlib.sha256()
     # Exclusive creation protects existing files. Roll back only files created here.
@@ -38,21 +40,27 @@ def prepare(item, source):
 
 
 def main():
-    manifest = json.loads((HERE / "weight_manifest.json").read_text(encoding="utf-8"))
-    models = {item["id"]: item for item in manifest["artifacts"]}
+    models = {}
+    for root in (HERE, HERE / "yolo11"):
+        manifest = json.loads((root / "weight_manifest.json").read_text(encoding="utf-8"))
+        for item in manifest["artifacts"]:
+            if item["id"] in models:
+                raise ValueError("Duplicate checkpoint ID")
+            models[item["id"]] = (root, item)
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("model", choices=models)
     parser.add_argument("source", type=Path, help="Previously downloaded COCO checkpoint")
     args = parser.parse_args()
     try:
-        path = prepare(models[args.model], args.source)
+        root, item = models[args.model]
+        path = prepare(item, args.source, root)
     except FileExistsError:
         parser.error("A checkpoint or receipt already exists. No files were replaced.")
     except OSError as exc:
         parser.error(f"{exc.strerror}. Check permissions and path length.")
     except ValueError as exc:
         parser.error(str(exc))
-    print(f"Verified {args.model} and created weights/{path.name} with its receipt.")
+    print(f"Verified {args.model} and created {path.relative_to(HERE)} with its receipt.")
 
 
 if __name__ == "__main__":

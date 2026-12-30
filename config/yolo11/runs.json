@@ -1,0 +1,124 @@
+{
+  "seed": 2026,
+  "split_counts": {
+    "train": {
+      "images": 3254,
+      "instances": 12401
+    },
+    "val": {
+      "images": 214,
+      "instances": 660
+    },
+    "test": {
+      "images": 214,
+      "instances": 686
+    }
+  },
+  "annotation_sha256": {
+    "train": "a29432c9716921312780914483dcdfd70a21f8b7dff82b3e83375346e1c68244",
+    "val": "842304ca135a3d51077cf4ec49d54457b1315d8da17945ec445c15ca5c0f2950",
+    "test": "48ecf4b6307fff37f6ecab8e9f1119bc5a369e942fef03ff07a90f132a68aced"
+  },
+  "dataset_content_fingerprint": "ce2b5431b30c55c718b1d96e37b98650232bd651f329e4b1fd45322cfeae9f95",
+  "protocol": {
+    "version": "a05_clean_fast1280_amp_v2",
+    "ap_conf": 0.001,
+    "fixed_conf": 0.25,
+    "fixed_iou": 0.5,
+    "max_dets": [
+      1,
+      10,
+      100,
+      300
+    ],
+    "checkpoint_metric": "val fast1280 mask COCO AP50:95 maxDets=100",
+    "primary_metric": "test mask COCO AP50:95 maxDets=300"
+  },
+  "runs": {
+    "yolo11s_640": {
+      "spec": {
+        "id": "yolo11s_640",
+        "title": "yolo11s 640",
+        "framework": "ultralytics",
+        "weight_id": "yolo11s_seg",
+        "initialization": "COCO",
+        "imgsz": 640,
+        "epochs": 200,
+        "batch": 4,
+        "patience": 50,
+        "optimizer": "AdamW",
+        "lr": 0.001,
+        "weight_decay": 0.0005,
+        "nbs": 64,
+        "precision": "amp"
+      },
+      "epochs_completed": 117,
+      "best_epoch": 67,
+      "val_fast1280_mask_ap_100": 0.7148827864451748,
+      "initial_weight_sha256": "1caa81c0195412efa411b632bcfb8c184939dddb6ae41f6a80c41b211ff257c3",
+      "checkpoint_sha256": "41c3d4c984e6039bc0e947090541f62136f026cb0245cfcde7b4148d9e765e17",
+      "archived_args_show_resume": false,
+      "evaluation_implementation": "yolo26_native_val_compatible_v4"
+    },
+    "yolo11m_640": {
+      "spec": {
+        "id": "yolo11m_640",
+        "title": "yolo11m 640",
+        "framework": "ultralytics",
+        "weight_id": "yolo11m_seg",
+        "initialization": "COCO",
+        "imgsz": 640,
+        "epochs": 200,
+        "batch": 4,
+        "patience": 50,
+        "optimizer": "AdamW",
+        "lr": 0.001,
+        "weight_decay": 0.0005,
+        "nbs": 64,
+        "precision": "amp"
+      },
+      "epochs_completed": 196,
+      "best_epoch": 146,
+      "val_fast1280_mask_ap_100": 0.7302451138052594,
+      "initial_weight_sha256": "eb9a06f63e2206c35d68d839b08c362429ebecf933ad54c1ad68b2fd001c17cf",
+      "checkpoint_sha256": "c39027739e082371a6f3d07a169606cce0efbb52e4434f52cc79fae36a0a7e15",
+      "archived_args_show_resume": true,
+      "evaluation_implementation": "yolo26_native_val_compatible_v4"
+    },
+    "yolo11m_1024": {
+      "spec": {
+        "id": "yolo11m_1024",
+        "title": "yolo11m 1024",
+        "framework": "ultralytics",
+        "weight_id": "yolo11m_seg",
+        "initialization": "COCO",
+        "imgsz": 1024,
+        "epochs": 200,
+        "batch": 4,
+        "patience": 50,
+        "optimizer": "AdamW",
+        "lr": 0.001,
+        "weight_decay": 0.0005,
+        "nbs": 64,
+        "precision": "amp"
+      },
+      "epochs_completed": 200,
+      "best_epoch": 169,
+      "val_fast1280_mask_ap_100": 0.7683367897104987,
+      "initial_weight_sha256": "eb9a06f63e2206c35d68d839b08c362429ebecf933ad54c1ad68b2fd001c17cf",
+      "checkpoint_sha256": "33619f2b123f4cddf2a022af4a59f092efe8793178da8b01a177b182d52a9d65",
+      "archived_args_show_resume": false,
+      "evaluation_implementation": "yolo26_native_val_compatible_v4"
+    }
+  },
+  "versions": {
+    "python": "3.12.3",
+    "torch": "2.7.0+cu128",
+    "torchvision": "0.22.0+cu128",
+    "ultralytics": "8.4.46",
+    "mmdet": null,
+    "mmcv": null,
+    "mmengine": null,
+    "pycocotools": "2.0.11"
+  }
+}

@@ -1,14 +1,21 @@
-"""Verify seven seed-2026 MMDetection runs against the published test results.
+"""Verify seven MMDetection and optionally three YOLO11 seed-2026 test runs.
 
 From the repository root, with the original private inputs:
   python tools/verify_comparison.py --dataset-root private_inputs/dataset --results-root private_inputs/results
+  Add --yolo11-root private_inputs/yolo11/results to check all ten comparisons.
 
-Under --results-root each <model_id>/seed2026/ must contain resolved_config.json
-and evaluation/test/{metrics,predictions}.json. SHA-256 covers the original bytes.
-The config is checked for identity only. No training or inference is performed.
+In each results root, <model_id>/seed2026/ contains resolved_config.json
+(MMDetection) or args.yaml (YOLO11) and evaluation/test/{metrics,predictions}.json.
+All scores use the shared COCO protocol. YOLO11 native_global_metrics.json
+contains a separate Ultralytics evaluation and is excluded from this comparison.
+
+SHA-256 covers original bytes. YOLO11 args.yaml hashes were recorded at recovery
+and identify the archived files only. The M/640 file records a resumed run.
+No training or inference is performed.
 """
 import argparse
 from contextlib import redirect_stdout
+import hashlib
 import io
 import json
 import math
@@ -23,18 +30,26 @@ from verify_diagnostics import CONFIG, compute, read_data, records
 from verify_main import COUNTS, REFERENCE, checked_json
 
 
-MODELS = ("mask_rcnn_r50", "cascade_mask_rcnn_r50", "solov2_r50",
-          "solov2_light_r18", "queryinst_r50", "yolact_r50", "rtmdet_ins_tiny")
+MMDET = ("mask_rcnn_r50", "cascade_mask_rcnn_r50", "solov2_r50",
+         "solov2_light_r18", "queryinst_r50", "yolact_r50", "rtmdet_ins_tiny")
+YOLO11 = ("yolo11s_640", "yolo11m_640", "yolo11m_1024")
 SCORES = ("mask_map50_95", "mask_map50", "mask_map75", "precision", "recall", "mask_f1")
 LABELS = [f"R{i}" for i in range(8)] + ["BG"]
 
 
-def references(gt):
+def references(gt, include_yolo11):
     hashes = read_data(REFERENCE / "mmdet_hashes.json")
-    rows = [r for r in records(REFERENCE / "comparison_seed2026.csv") if r["model_id"] in MODELS]
+    if set(hashes) != set(MMDET):
+        raise ValueError("Expected seven MMDetection hash records.")
+    if include_yolo11:
+        yolo_hashes = read_data(REFERENCE / "yolo11_hashes.json")
+        if set(yolo_hashes) != set(YOLO11):
+            raise ValueError("Expected three YOLO11 hash records.")
+        hashes.update(yolo_hashes)
+    rows = [r for r in records(REFERENCE / "comparison_seed2026.csv") if r["model_id"] in hashes]
     table = {r["model_id"]: r for r in rows}
-    if len(rows) != len(MODELS) or set(table) != set(MODELS) or set(hashes) != set(MODELS):
-        raise ValueError("Expected exactly seven MMDetection runs in both references.")
+    if len(rows) != len(hashes) or set(table) != set(hashes):
+        raise ValueError("Expected one comparison row for each selected model.")
     if any((r["seed"], r["split"]) != ("2026", "test") for r in rows):
         raise ValueError("Expected seed 2026 and split test.")
     names = {c["id"]: c["name"] for c in gt["categories"]}
@@ -64,7 +79,12 @@ def check_scores(ap, micro, row, source):
 
 def verify_run(folder, hashes, raw, gt, routes, row, matrix):
     test = folder / "evaluation" / "test"
-    checked_json(folder / "resolved_config.json", hashes["resolved_config.json"])
+    if row["model_id"] in YOLO11:
+        digest = hashlib.sha256((folder / "args.yaml").read_bytes()).hexdigest()
+        if digest != hashes["args.yaml"]:
+            raise ValueError("args.yaml differs from the archived YOLO11 file.")
+    else:
+        checked_json(folder / "resolved_config.json", hashes["resolved_config.json"])
     saved = checked_json(test / "metrics.json", hashes["metrics.json"])
     predictions = checked_json(test / "predictions.json", hashes["predictions.json"])
     if any(saved["protocol"][k] != v for k, v in PROTOCOL.items()):
@@ -89,12 +109,17 @@ def verify_run(folder, hashes, raw, gt, routes, row, matrix):
 def verify(args):
     raw = rebuild(args.dataset_root, CONFIG / "classes.yaml")
     gt = json.loads(raw)
-    hashes, table, routes, matrices = references(gt)
+    include_yolo11 = args.yolo11_root is not None
+    hashes, table, routes, matrices = references(gt, include_yolo11)
     print("Verified test GT hash, class mapping and route axes.", flush=True)
+    if include_yolo11:
+        print("YOLO11 uses shared COCO metrics. Native Ultralytics scores are excluded. "
+              "args.yaml digests identify the recovered files only.", flush=True)
     passed = 0
-    for model in MODELS:
+    for model in hashes:
         try:
-            folder = args.results_root / model / "seed2026"
+            root = args.yolo11_root if model in YOLO11 else args.results_root
+            folder = root / model / "seed2026"
             saved, actual = verify_run(folder, hashes[model], raw, gt, routes,
                                        table[model], matrices[model])
             print(f"{model} PASS 3 hashes, TP/FP/FN, route counts, maximum absolute score "
@@ -102,14 +127,16 @@ def verify(args):
             passed += 1
         except (OSError, KeyError, ValueError, TypeError, AssertionError) as error:
             print(f"{model} FAIL {type(error).__name__} {error}", flush=True)
-    print(f"{passed}/{len(MODELS)} MMDetection runs passed.")
-    return int(passed != len(MODELS))
+    group = "MMDetection and YOLO11" if include_yolo11 else "MMDetection"
+    print(f"{passed}/{len(hashes)} {group} runs passed.")
+    return int(passed != len(hashes))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--dataset-root", type=Path, required=True, help="Root with images/test and labels/test.")
-    parser.add_argument("--results-root", type=Path, required=True, help="Directory containing the seven model folders.")
+    parser.add_argument("--results-root", type=Path, required=True, help="Root of the seven MMDetection folders.")
+    parser.add_argument("--yolo11-root", type=Path, help="Also verify the three YOLO11 folders under this root.")
     try:
         return verify(parser.parse_args())
     except (OSError, KeyError, ValueError, TypeError) as error:
