@@ -1,0 +1,1017 @@
+{
+  "default_scope": "mmdet",
+  "default_hooks": {
+    "timer": {
+      "type": "IterTimerHook"
+    },
+    "logger": {
+      "type": "LoggerHook",
+      "interval": 50
+    },
+    "param_scheduler": {
+      "type": "ParamSchedulerHook"
+    },
+    "checkpoint": {
+      "type": "CheckpointHook",
+      "interval": 1,
+      "save_last": true,
+      "save_best": "coco/segm_mAP",
+      "rule": "greater",
+      "max_keep_ckpts": 3
+    },
+    "sampler_seed": {
+      "type": "DistSamplerSeedHook"
+    },
+    "visualization": {
+      "type": "DetVisualizationHook"
+    }
+  },
+  "env_cfg": {
+    "cudnn_benchmark": false,
+    "mp_cfg": {
+      "mp_start_method": "fork",
+      "opencv_num_threads": 0
+    },
+    "dist_cfg": {
+      "backend": "nccl"
+    }
+  },
+  "vis_backends": [
+    {
+      "type": "LocalVisBackend"
+    }
+  ],
+  "visualizer": {
+    "type": "DetLocalVisualizer",
+    "vis_backends": [
+      {
+        "type": "LocalVisBackend"
+      }
+    ],
+    "name": "visualizer"
+  },
+  "log_processor": {
+    "type": "LogProcessor",
+    "window_size": 50,
+    "by_epoch": true
+  },
+  "log_level": "INFO",
+  "load_from": "${MEDBIN_COMPARISON_ROOT}/weights/rtmdet-ins_tiny_8xb32-300e_coco_20221130_151727-ec670f7e.pth",
+  "resume": false,
+  "train_cfg": {
+    "type": "EpochBasedTrainLoop",
+    "max_epochs": 200,
+    "val_interval": 1
+  },
+  "val_cfg": {
+    "type": "ValLoop"
+  },
+  "test_cfg": {
+    "type": "TestLoop"
+  },
+  "param_scheduler": [
+    {
+      "type": "LinearLR",
+      "start_factor": 0.01,
+      "begin": 0,
+      "end": 3,
+      "by_epoch": true,
+      "convert_to_iter_based": true
+    },
+    {
+      "type": "CosineAnnealingLR",
+      "eta_min": 1e-05,
+      "begin": 3,
+      "end": 200,
+      "T_max": 197,
+      "by_epoch": true
+    }
+  ],
+  "optim_wrapper": {
+    "type": "AmpOptimWrapper",
+    "optimizer": {
+      "type": "AdamW",
+      "lr": 0.001,
+      "weight_decay": 0.05
+    },
+    "paramwise_cfg": {
+      "norm_decay_mult": 0,
+      "bias_decay_mult": 0,
+      "bypass_duplicate": true
+    },
+    "loss_scale": "dynamic",
+    "accumulative_counts": 2
+  },
+  "auto_scale_lr": {
+    "enable": false,
+    "base_batch_size": 16
+  },
+  "dataset_type": "CocoDataset",
+  "data_root": "data/coco/",
+  "backend_args": null,
+  "train_pipeline": [
+    {
+      "type": "LoadImageFromFile",
+      "backend_args": null
+    },
+    {
+      "type": "LoadAnnotations",
+      "with_bbox": true,
+      "with_mask": true,
+      "poly2mask": false
+    },
+    {
+      "type": "CachedMosaic",
+      "img_scale": [
+        640,
+        640
+      ],
+      "pad_val": 114.0,
+      "max_cached_images": 20,
+      "random_pop": false
+    },
+    {
+      "type": "RandomResize",
+      "scale": [
+        1280,
+        1280
+      ],
+      "ratio_range": [
+        0.5,
+        2.0
+      ],
+      "keep_ratio": true
+    },
+    {
+      "type": "RandomCrop",
+      "crop_size": [
+        640,
+        640
+      ]
+    },
+    {
+      "type": "YOLOXHSVRandomAug"
+    },
+    {
+      "type": "RandomFlip",
+      "prob": 0.5
+    },
+    {
+      "type": "Pad",
+      "size": [
+        640,
+        640
+      ],
+      "pad_val": {
+        "img": [
+          114,
+          114,
+          114
+        ]
+      }
+    },
+    {
+      "type": "CachedMixUp",
+      "img_scale": [
+        640,
+        640
+      ],
+      "ratio_range": [
+        1.0,
+        1.0
+      ],
+      "max_cached_images": 10,
+      "random_pop": false,
+      "pad_val": [
+        114,
+        114,
+        114
+      ],
+      "prob": 0.5
+    },
+    {
+      "type": "FilterAnnotations",
+      "min_gt_bbox_wh": [
+        1,
+        1
+      ]
+    },
+    {
+      "type": "PackDetInputs"
+    }
+  ],
+  "test_pipeline": [
+    {
+      "type": "LoadImageFromFile",
+      "backend_args": null
+    },
+    {
+      "type": "Resize",
+      "scale": [
+        640,
+        640
+      ],
+      "keep_ratio": true
+    },
+    {
+      "type": "Pad",
+      "size": [
+        640,
+        640
+      ],
+      "pad_val": {
+        "img": [
+          114,
+          114,
+          114
+        ]
+      }
+    },
+    {
+      "type": "LoadAnnotations",
+      "with_bbox": true
+    },
+    {
+      "type": "PackDetInputs",
+      "meta_keys": [
+        "img_id",
+        "img_path",
+        "ori_shape",
+        "img_shape",
+        "scale_factor"
+      ]
+    }
+  ],
+  "train_dataloader": {
+    "batch_size": 8,
+    "num_workers": 8,
+    "persistent_workers": true,
+    "sampler": {
+      "type": "DefaultSampler",
+      "shuffle": true
+    },
+    "batch_sampler": null,
+    "dataset": {
+      "type": "CocoDataset",
+      "data_root": "${MEDBIN_A05_DATASET}",
+      "ann_file": "${MEDBIN_COMPARISON_ROOT}/prepared_dataset/annotations/instances_train.json",
+      "data_prefix": {
+        "img": ""
+      },
+      "metainfo": {
+        "classes": [
+          "syringe",
+          "Bloody_objects",
+          "Electronic_thermometer",
+          "Mask",
+          "N95",
+          "Oxygen_cylinder",
+          "Radioactive_objects",
+          "bandage",
+          "blade",
+          "capsule",
+          "cotton_swab",
+          "covid_buffer",
+          "covid_buffer_box",
+          "covid_test_case",
+          "drug_packaging",
+          "gauze",
+          "glass_bottle",
+          "harris_uni_core",
+          "harris_uni_core_cap",
+          "iodine_swab",
+          "medical_gloves",
+          "medical_infusion_bag",
+          "mercury_thermometer",
+          "needle",
+          "paperbox",
+          "pill",
+          "plastic_medical_bag",
+          "plastic_medical_bottle",
+          "reagent_tube",
+          "reagent_tube_cap",
+          "scalpel",
+          "single_channel_pipette",
+          "transferpettor_glass",
+          "transferpettor_plastic",
+          "tweezer_metal",
+          "tweezer_plastic",
+          "unguent"
+        ]
+      },
+      "filter_cfg": {
+        "filter_empty_gt": false,
+        "min_size": 0
+      },
+      "test_mode": false,
+      "pipeline": [
+        {
+          "type": "LoadImageFromFile",
+          "backend_args": null
+        },
+        {
+          "type": "LoadAnnotations",
+          "with_bbox": true,
+          "with_mask": true,
+          "poly2mask": false
+        },
+        {
+          "type": "CachedMosaic",
+          "img_scale": [
+            640,
+            640
+          ],
+          "pad_val": 114.0,
+          "max_cached_images": 20,
+          "random_pop": false
+        },
+        {
+          "type": "RandomResize",
+          "scale": [
+            1280,
+            1280
+          ],
+          "ratio_range": [
+            0.5,
+            2.0
+          ],
+          "keep_ratio": true
+        },
+        {
+          "type": "RandomCrop",
+          "crop_size": [
+            640,
+            640
+          ]
+        },
+        {
+          "type": "YOLOXHSVRandomAug"
+        },
+        {
+          "type": "RandomFlip",
+          "prob": 0.5
+        },
+        {
+          "type": "Pad",
+          "size": [
+            640,
+            640
+          ],
+          "pad_val": {
+            "img": [
+              114,
+              114,
+              114
+            ]
+          }
+        },
+        {
+          "type": "CachedMixUp",
+          "img_scale": [
+            640,
+            640
+          ],
+          "ratio_range": [
+            1.0,
+            1.0
+          ],
+          "max_cached_images": 10,
+          "random_pop": false,
+          "pad_val": [
+            114,
+            114,
+            114
+          ],
+          "prob": 0.5
+        },
+        {
+          "type": "FilterAnnotations",
+          "min_gt_bbox_wh": [
+            1,
+            1
+          ]
+        },
+        {
+          "type": "PackDetInputs"
+        }
+      ]
+    }
+  },
+  "val_dataloader": {
+    "batch_size": 1,
+    "num_workers": 4,
+    "persistent_workers": true,
+    "sampler": {
+      "type": "DefaultSampler",
+      "shuffle": false
+    },
+    "batch_sampler": null,
+    "dataset": {
+      "type": "CocoDataset",
+      "data_root": "${MEDBIN_A05_DATASET}",
+      "ann_file": "${MEDBIN_COMPARISON_ROOT}/prepared_dataset/annotations/instances_val.json",
+      "data_prefix": {
+        "img": ""
+      },
+      "metainfo": {
+        "classes": [
+          "syringe",
+          "Bloody_objects",
+          "Electronic_thermometer",
+          "Mask",
+          "N95",
+          "Oxygen_cylinder",
+          "Radioactive_objects",
+          "bandage",
+          "blade",
+          "capsule",
+          "cotton_swab",
+          "covid_buffer",
+          "covid_buffer_box",
+          "covid_test_case",
+          "drug_packaging",
+          "gauze",
+          "glass_bottle",
+          "harris_uni_core",
+          "harris_uni_core_cap",
+          "iodine_swab",
+          "medical_gloves",
+          "medical_infusion_bag",
+          "mercury_thermometer",
+          "needle",
+          "paperbox",
+          "pill",
+          "plastic_medical_bag",
+          "plastic_medical_bottle",
+          "reagent_tube",
+          "reagent_tube_cap",
+          "scalpel",
+          "single_channel_pipette",
+          "transferpettor_glass",
+          "transferpettor_plastic",
+          "tweezer_metal",
+          "tweezer_plastic",
+          "unguent"
+        ]
+      },
+      "filter_cfg": null,
+      "test_mode": true,
+      "pipeline": [
+        {
+          "type": "LoadImageFromFile",
+          "backend_args": null
+        },
+        {
+          "type": "Resize",
+          "scale": [
+            640,
+            640
+          ],
+          "keep_ratio": true
+        },
+        {
+          "type": "Pad",
+          "size": [
+            640,
+            640
+          ],
+          "pad_val": {
+            "img": [
+              114,
+              114,
+              114
+            ]
+          }
+        },
+        {
+          "type": "LoadAnnotations",
+          "with_bbox": true
+        },
+        {
+          "type": "FastCanvasMeta",
+          "max_side": 1280
+        },
+        {
+          "type": "PackDetInputs",
+          "meta_keys": [
+            "img_id",
+            "img_path",
+            "ori_shape",
+            "img_shape",
+            "scale_factor"
+          ]
+        }
+      ]
+    }
+  },
+  "test_dataloader": {
+    "batch_size": 1,
+    "num_workers": 4,
+    "persistent_workers": true,
+    "sampler": {
+      "type": "DefaultSampler",
+      "shuffle": false
+    },
+    "batch_sampler": null,
+    "dataset": {
+      "type": "CocoDataset",
+      "data_root": "${MEDBIN_A05_DATASET}",
+      "ann_file": "${MEDBIN_COMPARISON_ROOT}/prepared_dataset/annotations/instances_test.json",
+      "data_prefix": {
+        "img": ""
+      },
+      "metainfo": {
+        "classes": [
+          "syringe",
+          "Bloody_objects",
+          "Electronic_thermometer",
+          "Mask",
+          "N95",
+          "Oxygen_cylinder",
+          "Radioactive_objects",
+          "bandage",
+          "blade",
+          "capsule",
+          "cotton_swab",
+          "covid_buffer",
+          "covid_buffer_box",
+          "covid_test_case",
+          "drug_packaging",
+          "gauze",
+          "glass_bottle",
+          "harris_uni_core",
+          "harris_uni_core_cap",
+          "iodine_swab",
+          "medical_gloves",
+          "medical_infusion_bag",
+          "mercury_thermometer",
+          "needle",
+          "paperbox",
+          "pill",
+          "plastic_medical_bag",
+          "plastic_medical_bottle",
+          "reagent_tube",
+          "reagent_tube_cap",
+          "scalpel",
+          "single_channel_pipette",
+          "transferpettor_glass",
+          "transferpettor_plastic",
+          "tweezer_metal",
+          "tweezer_plastic",
+          "unguent"
+        ]
+      },
+      "filter_cfg": null,
+      "test_mode": true,
+      "pipeline": [
+        {
+          "type": "LoadImageFromFile",
+          "backend_args": null
+        },
+        {
+          "type": "Resize",
+          "scale": [
+            640,
+            640
+          ],
+          "keep_ratio": true
+        },
+        {
+          "type": "Pad",
+          "size": [
+            640,
+            640
+          ],
+          "pad_val": {
+            "img": [
+              114,
+              114,
+              114
+            ]
+          }
+        },
+        {
+          "type": "LoadAnnotations",
+          "with_bbox": true
+        },
+        {
+          "type": "PackDetInputs",
+          "meta_keys": [
+            "img_id",
+            "img_path",
+            "ori_shape",
+            "img_shape",
+            "scale_factor"
+          ]
+        }
+      ]
+    }
+  },
+  "val_evaluator": {
+    "type": "SharedMaskAPMetric",
+    "ann_file": "${MEDBIN_COMPARISON_ROOT}/prepared_dataset/annotations/instances_val_fast1280.json"
+  },
+  "test_evaluator": {
+    "type": "SharedMaskAPMetric",
+    "ann_file": "${MEDBIN_COMPARISON_ROOT}/prepared_dataset/annotations/instances_test.json"
+  },
+  "tta_model": {
+    "type": "DetTTAModel",
+    "tta_cfg": {
+      "nms": {
+        "type": "nms",
+        "iou_threshold": 0.6
+      },
+      "max_per_img": 100
+    }
+  },
+  "img_scales": [
+    [
+      640,
+      640
+    ],
+    [
+      320,
+      320
+    ],
+    [
+      960,
+      960
+    ]
+  ],
+  "tta_pipeline": [
+    {
+      "type": "LoadImageFromFile",
+      "backend_args": null
+    },
+    {
+      "type": "TestTimeAug",
+      "transforms": [
+        [
+          {
+            "type": "Resize",
+            "scale": [
+              640,
+              640
+            ],
+            "keep_ratio": true
+          },
+          {
+            "type": "Resize",
+            "scale": [
+              320,
+              320
+            ],
+            "keep_ratio": true
+          },
+          {
+            "type": "Resize",
+            "scale": [
+              960,
+              960
+            ],
+            "keep_ratio": true
+          }
+        ],
+        [
+          {
+            "type": "RandomFlip",
+            "prob": 1.0
+          },
+          {
+            "type": "RandomFlip",
+            "prob": 0.0
+          }
+        ],
+        [
+          {
+            "type": "Pad",
+            "size": [
+              960,
+              960
+            ],
+            "pad_val": {
+              "img": [
+                114,
+                114,
+                114
+              ]
+            }
+          }
+        ],
+        [
+          {
+            "type": "LoadAnnotations",
+            "with_bbox": true
+          }
+        ],
+        [
+          {
+            "type": "PackDetInputs",
+            "meta_keys": [
+              "img_id",
+              "img_path",
+              "ori_shape",
+              "img_shape",
+              "scale_factor",
+              "flip",
+              "flip_direction"
+            ]
+          }
+        ]
+      ]
+    }
+  ],
+  "model": {
+    "type": "RTMDet",
+    "data_preprocessor": {
+      "type": "DetDataPreprocessor",
+      "mean": [
+        103.53,
+        116.28,
+        123.675
+      ],
+      "std": [
+        57.375,
+        57.12,
+        58.395
+      ],
+      "bgr_to_rgb": false,
+      "batch_augments": null
+    },
+    "backbone": {
+      "type": "CSPNeXt",
+      "arch": "P5",
+      "expand_ratio": 0.5,
+      "deepen_factor": 0.167,
+      "widen_factor": 0.375,
+      "channel_attention": true,
+      "norm_cfg": {
+        "type": "BN"
+      },
+      "act_cfg": {
+        "type": "SiLU",
+        "inplace": true
+      },
+      "init_cfg": null
+    },
+    "neck": {
+      "type": "CSPNeXtPAFPN",
+      "in_channels": [
+        96,
+        192,
+        384
+      ],
+      "out_channels": 96,
+      "num_csp_blocks": 1,
+      "expand_ratio": 0.5,
+      "norm_cfg": {
+        "type": "BN"
+      },
+      "act_cfg": {
+        "type": "SiLU",
+        "inplace": true
+      }
+    },
+    "bbox_head": {
+      "type": "RTMDetInsSepBNHead",
+      "num_classes": 37,
+      "in_channels": 96,
+      "stacked_convs": 2,
+      "share_conv": true,
+      "pred_kernel_size": 1,
+      "feat_channels": 96,
+      "act_cfg": {
+        "type": "SiLU",
+        "inplace": true
+      },
+      "norm_cfg": {
+        "type": "BN",
+        "requires_grad": true
+      },
+      "anchor_generator": {
+        "type": "MlvlPointGenerator",
+        "offset": 0,
+        "strides": [
+          8,
+          16,
+          32
+        ]
+      },
+      "bbox_coder": {
+        "type": "DistancePointBBoxCoder"
+      },
+      "loss_cls": {
+        "type": "QualityFocalLoss",
+        "use_sigmoid": true,
+        "beta": 2.0,
+        "loss_weight": 1.0
+      },
+      "loss_bbox": {
+        "type": "GIoULoss",
+        "loss_weight": 2.0
+      },
+      "loss_mask": {
+        "type": "DiceLoss",
+        "loss_weight": 2.0,
+        "eps": 5e-06,
+        "reduction": "mean"
+      }
+    },
+    "train_cfg": {
+      "assigner": {
+        "type": "DynamicSoftLabelAssigner",
+        "topk": 13
+      },
+      "allowed_border": -1,
+      "pos_weight": -1,
+      "debug": false
+    },
+    "test_cfg": {
+      "nms_pre": 1000,
+      "min_bbox_size": 0,
+      "score_thr": 0.001,
+      "nms": {
+        "type": "nms",
+        "iou_threshold": 0.6
+      },
+      "max_per_img": 300,
+      "mask_thr_binary": 0.5
+    }
+  },
+  "train_pipeline_stage2": [
+    {
+      "type": "LoadImageFromFile",
+      "backend_args": null
+    },
+    {
+      "type": "LoadAnnotations",
+      "with_bbox": true,
+      "with_mask": true,
+      "poly2mask": false
+    },
+    {
+      "type": "RandomResize",
+      "scale": [
+        640,
+        640
+      ],
+      "ratio_range": [
+        0.5,
+        2.0
+      ],
+      "keep_ratio": true
+    },
+    {
+      "type": "RandomCrop",
+      "crop_size": [
+        640,
+        640
+      ],
+      "recompute_bbox": true,
+      "allow_negative_crop": true
+    },
+    {
+      "type": "FilterAnnotations",
+      "min_gt_bbox_wh": [
+        1,
+        1
+      ]
+    },
+    {
+      "type": "YOLOXHSVRandomAug"
+    },
+    {
+      "type": "RandomFlip",
+      "prob": 0.5
+    },
+    {
+      "type": "Pad",
+      "size": [
+        640,
+        640
+      ],
+      "pad_val": {
+        "img": [
+          114,
+          114,
+          114
+        ]
+      }
+    },
+    {
+      "type": "PackDetInputs"
+    }
+  ],
+  "max_epochs": 200,
+  "stage2_num_epochs": 20,
+  "base_lr": 0.004,
+  "interval": 10,
+  "custom_hooks": [
+    {
+      "type": "EMAHook",
+      "ema_type": "ExpMomentumEMA",
+      "momentum": 0.0002,
+      "update_buffers": true,
+      "priority": 49
+    },
+    {
+      "type": "PipelineSwitchHook",
+      "switch_epoch": 180,
+      "switch_pipeline": [
+        {
+          "type": "LoadImageFromFile",
+          "backend_args": null
+        },
+        {
+          "type": "LoadAnnotations",
+          "with_bbox": true,
+          "with_mask": true,
+          "poly2mask": false
+        },
+        {
+          "type": "RandomResize",
+          "scale": [
+            640,
+            640
+          ],
+          "ratio_range": [
+            0.5,
+            2.0
+          ],
+          "keep_ratio": true
+        },
+        {
+          "type": "RandomCrop",
+          "crop_size": [
+            640,
+            640
+          ],
+          "recompute_bbox": true,
+          "allow_negative_crop": true
+        },
+        {
+          "type": "FilterAnnotations",
+          "min_gt_bbox_wh": [
+            1,
+            1
+          ]
+        },
+        {
+          "type": "YOLOXHSVRandomAug"
+        },
+        {
+          "type": "RandomFlip",
+          "prob": 0.5
+        },
+        {
+          "type": "Pad",
+          "size": [
+            640,
+            640
+          ],
+          "pad_val": {
+            "img": [
+              114,
+              114,
+              114
+            ]
+          }
+        },
+        {
+          "type": "PackDetInputs"
+        }
+      ]
+    },
+    {
+      "type": "MaskMemoryHook"
+    },
+    {
+      "type": "ComparisonProgressHook"
+    },
+    {
+      "type": "ResumeValidationHook"
+    },
+    {
+      "type": "EarlyStoppingHook",
+      "monitor": "coco/segm_mAP",
+      "rule": "greater",
+      "patience": 50,
+      "min_delta": 0.0
+    }
+  ],
+  "checkpoint": "https://download.openmmlab.com/mmdetection/v3.0/rtmdet/cspnext_rsb_pretrain/cspnext-tiny_imagenet_600e.pth",
+  "work_dir": "${MEDBIN_COMPARISON_ROOT}/results/rtmdet_ins_tiny/seed2026",
+  "custom_imports": {
+    "imports": [
+      "mmdet_shared_metric",
+      "mmdet_progress"
+    ],
+    "allow_failed_imports": false
+  },
+  "randomness": {
+    "seed": 2026,
+    "deterministic": true,
+    "diff_rank_seed": false
+  }
+}

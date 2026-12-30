@@ -1,0 +1,229 @@
+{
+  "seed": 2026,
+  "split_counts": {
+    "train": {
+      "images": 3254,
+      "instances": 12401
+    },
+    "val": {
+      "images": 214,
+      "instances": 660
+    },
+    "test": {
+      "images": 214,
+      "instances": 686
+    }
+  },
+  "annotation_sha256": {
+    "train": "a29432c9716921312780914483dcdfd70a21f8b7dff82b3e83375346e1c68244",
+    "val": "842304ca135a3d51077cf4ec49d54457b1315d8da17945ec445c15ca5c0f2950",
+    "test": "48ecf4b6307fff37f6ecab8e9f1119bc5a369e942fef03ff07a90f132a68aced"
+  },
+  "protocol": {
+    "version": "a05_clean_fast1280_amp_v2",
+    "ap_conf": 0.001,
+    "fixed_conf": 0.25,
+    "fixed_iou": 0.5,
+    "max_dets": [
+      1,
+      10,
+      100,
+      300
+    ],
+    "checkpoint_metric": "val fast1280 mask COCO AP50:95 maxDets=100",
+    "primary_metric": "test mask COCO AP50:95 maxDets=300"
+  },
+  "runs": {
+    "mask_rcnn_r50": {
+      "notebook": "01_mask_rcnn_r50_seed2026.ipynb",
+      "spec": {
+        "id": "mask_rcnn_r50",
+        "title": "Mask R-CNN R50",
+        "framework": "mmdetection",
+        "config": "configs/mask_rcnn/mask-rcnn_r50-caffe_fpn_ms-poly-1x_coco.py",
+        "optimizer": "SGD",
+        "lr": 0.02,
+        "weight_decay": 0.0001,
+        "imgsz": 800,
+        "epochs": 200,
+        "batch": 2,
+        "accumulate": 8,
+        "patience": 50,
+        "initialization": "COCO",
+        "weight_id": "mask_rcnn_r50",
+        "precision": "amp"
+      },
+      "epochs_completed": 156,
+      "best_epoch": 106,
+      "checkpoint_sha256": "bfb88f5fac680f9cb91307a6a6e29c512c370ebf19bb237ed2308e06e1f81199",
+      "initial_weight_sha256": "42aa3d0009d2ed454406c1270bba9da70f6e5c7a6a96fa447fd568302bf700d1"
+    },
+    "cascade_mask_rcnn_r50": {
+      "notebook": "02_cascade_mask_rcnn_r50_seed2026.ipynb",
+      "spec": {
+        "id": "cascade_mask_rcnn_r50",
+        "title": "Cascade Mask R-CNN R50",
+        "framework": "mmdetection",
+        "config": "configs/cascade_rcnn/cascade-mask-rcnn_r50_fpn_20e_coco.py",
+        "optimizer": "SGD",
+        "lr": 0.02,
+        "weight_decay": 0.0001,
+        "imgsz": 800,
+        "epochs": 200,
+        "batch": 2,
+        "accumulate": 8,
+        "patience": 50,
+        "initialization": "COCO",
+        "weight_id": "cascade_mask_rcnn_r50",
+        "precision": "amp"
+      },
+      "epochs_completed": 139,
+      "best_epoch": 89,
+      "checkpoint_sha256": "c165648c09b073b365d5cc7ee88631b54dc76fa550b12b3d7c9b723091fc2335",
+      "initial_weight_sha256": "4af8e66eac50a225d33bf91eaa134c8b5de659e5a8e3a393e331ba111758247d"
+    },
+    "solov2_r50": {
+      "notebook": "03_solov2_r50_seed2026.ipynb",
+      "spec": {
+        "id": "solov2_r50",
+        "title": "SOLOv2 R50",
+        "framework": "mmdetection",
+        "config": "configs/solov2/solov2_r50_fpn_ms-3x_coco.py",
+        "optimizer": "SGD",
+        "lr": 0.01,
+        "weight_decay": 0.0001,
+        "imgsz": 800,
+        "epochs": 200,
+        "batch": 4,
+        "accumulate": 4,
+        "patience": 50,
+        "initialization": "COCO",
+        "weight_id": "solov2_r50",
+        "precision": "amp"
+      },
+      "epochs_completed": 73,
+      "best_epoch": 23,
+      "checkpoint_sha256": "017bcc1a0b0a507a7cc8d5c93aa7aae364c3b3bc7fe7773ffae672759af59f69",
+      "initial_weight_sha256": "fed092d42be40a73a5ae4fabba19faef5a9f76f06688f3863e595ca6f2d060c6"
+    },
+    "solov2_light_r18": {
+      "notebook": "04_solov2_light_r18_seed2026.ipynb",
+      "spec": {
+        "id": "solov2_light_r18",
+        "title": "SOLOv2-light R18",
+        "framework": "mmdetection",
+        "config": "configs/solov2/solov2-light_r18_fpn_ms-3x_coco.py",
+        "optimizer": "SGD",
+        "lr": 0.01,
+        "weight_decay": 0.0001,
+        "imgsz": 800,
+        "epochs": 200,
+        "batch": 8,
+        "accumulate": 2,
+        "patience": 50,
+        "initialization": "COCO",
+        "weight_id": "solov2_light_r18",
+        "precision": "amp"
+      },
+      "epochs_completed": 76,
+      "best_epoch": 26,
+      "checkpoint_sha256": "1453caf70c867abdffbc3dd8d5d92467b26f27be8686cd20837993485945b04e",
+      "initial_weight_sha256": "75fa355b6020848bf77488f8421f1588bc1d984e0fef8f40972102f2527d8027"
+    },
+    "queryinst_r50": {
+      "notebook": "05_queryinst_r50_seed2026.ipynb",
+      "spec": {
+        "id": "queryinst_r50",
+        "title": "QueryInst R50 (100 proposals)",
+        "framework": "mmdetection",
+        "config": "configs/queryinst/queryinst_r50_fpn_1x_coco.py",
+        "optimizer": "AdamW",
+        "lr": 0.0001,
+        "weight_decay": 0.0001,
+        "imgsz": 800,
+        "epochs": 200,
+        "batch": 2,
+        "accumulate": 8,
+        "patience": 50,
+        "initialization": "COCO",
+        "weight_id": "queryinst_r50",
+        "precision": "amp"
+      },
+      "epochs_completed": 126,
+      "best_epoch": 76,
+      "checkpoint_sha256": "999d50930b556719cd91cd28f0fa79475be72e21411059b0fe59fc8b348cfbe1",
+      "initial_weight_sha256": "5a8f1998d0acb4a5067da41ca38ce80d77986f965c68210456401d1e9eb5f645"
+    },
+    "yolact_r50": {
+      "notebook": "06_yolact_r50_seed2026.ipynb",
+      "spec": {
+        "id": "yolact_r50",
+        "title": "YOLACT R50",
+        "framework": "mmdetection",
+        "config": "configs/yolact/yolact_r50_1xb8-55e_coco.py",
+        "optimizer": "SGD",
+        "lr": 0.008,
+        "weight_decay": 0.0005,
+        "imgsz": 550,
+        "epochs": 200,
+        "batch": 8,
+        "accumulate": 2,
+        "patience": 50,
+        "initialization": "COCO",
+        "weight_id": "yolact_r50",
+        "precision": "fp32",
+        "numeric_policy": "yolact_fp32_clip35_v2_20261015",
+        "grad_clip_max_norm": 35.0
+      },
+      "epochs_completed": 200,
+      "best_epoch": 198,
+      "checkpoint_sha256": "73d8166b3169c3dad522e9bee96d38f80ebcb672a9daa04321fe13167da8019a",
+      "initial_weight_sha256": "f38d58dfe6e3ead8c617a919c68ba9b3306cab4661e1e1669fa6c343f56652b8",
+      "historical_precision": {
+        "epoch_1": "amp",
+        "after_resume": "fp32",
+        "gradient_clip_after_resume": {
+          "max_norm": 35.0,
+          "norm_type": 2.0,
+          "error_if_nonfinite": true
+        },
+        "fresh_run_uses_final_policy_from_start": true
+      }
+    },
+    "rtmdet_ins_tiny": {
+      "notebook": "07_rtmdet_ins_tiny_seed2026.ipynb",
+      "spec": {
+        "id": "rtmdet_ins_tiny",
+        "title": "RTMDet-Ins-tiny",
+        "framework": "mmdetection",
+        "config": "configs/rtmdet/rtmdet-ins_tiny_8xb32-300e_coco.py",
+        "optimizer": "AdamW",
+        "lr": 0.001,
+        "weight_decay": 0.05,
+        "imgsz": 640,
+        "epochs": 200,
+        "batch": 8,
+        "accumulate": 2,
+        "patience": 50,
+        "initialization": "COCO",
+        "weight_id": "rtmdet_ins_tiny",
+        "precision": "amp"
+      },
+      "epochs_completed": 197,
+      "best_epoch": 147,
+      "checkpoint_sha256": "c24032a85aae3c5eb5d92a1ec5a148d44aa7dd29a17b07b282116c20b07b4bef",
+      "initial_weight_sha256": "ec670f7ee9e20bd7931e15f15b7016f7fe531baaab81f2e6153382d046111885"
+    }
+  },
+  "versions": {
+    "python": "3.10.22",
+    "torch": "2.1.0+cu118",
+    "torchvision": "0.16.0+cu118",
+    "ultralytics": null,
+    "mmdet": "3.3.0",
+    "mmcv": "2.1.0",
+    "mmengine": "0.10.7",
+    "pycocotools": "2.0.11"
+  },
+  "dataset_content_fingerprint": "ce2b5431b30c55c718b1d96e37b98650232bd651f329e4b1fd45322cfeae9f95"
+}

@@ -263,3 +263,6 @@ __pycache__/
 **/instances_*.json
 **/fixed_threshold_matches.csv
 **/本地核对/
+/private_inputs/
+/code/comparison/results/
+/code/comparison/monitor/

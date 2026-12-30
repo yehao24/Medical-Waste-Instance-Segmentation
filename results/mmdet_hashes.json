@@ -1,0 +1,37 @@
+{
+  "mask_rcnn_r50": {
+    "resolved_config.json": "388d667256de2b178bf8eaf3164c431cf07a13831981de07c69a5ca47b57a68c",
+    "metrics.json": "e30ab48392a84ec9650b462480d03c7e909ed262e7a1bf4004f205bce921c34f",
+    "predictions.json": "1072ab52a874109ff9e44e43c34990a648c41a84de7fa0a238cdc964db5eca8c"
+  },
+  "cascade_mask_rcnn_r50": {
+    "resolved_config.json": "8822b98ec80545689522ba68d923e7903b962138f54c03468a612ec16fc56716",
+    "metrics.json": "b9a556e5c07761759f161151b4a08b1673a68267dc3bd1370d233b21747e0c92",
+    "predictions.json": "f0dcc103d997c58c40016be5d2aa4c1eb8e97db80884628852903458c559807b"
+  },
+  "solov2_r50": {
+    "resolved_config.json": "6c22ef227aa8d8b9be84044bb1b33dd30984b13e407fce857238dc02c4a46acf",
+    "metrics.json": "f38773a1a5f7c0e90fc8d864cb8a348b32463c07337ff344dfebbc1ab575e34f",
+    "predictions.json": "845a372d7b5d22a9369be436c1d3909c19b387b2bb574d1ad289632db2aacc21"
+  },
+  "solov2_light_r18": {
+    "resolved_config.json": "9a9f92cb47a7e50e8c39fb545ad13608b35cd2b7cb45c960903d9ad3b494229c",
+    "metrics.json": "88aac3d742752f035b946cf6e3e58f6d5d6a718e8467407e476f565cc10eca4d",
+    "predictions.json": "c730e5f3a0509a5a5a8b10b3a6c2eb782b236ffd9d129756de3d48078d18c9b2"
+  },
+  "queryinst_r50": {
+    "resolved_config.json": "b30f1dd8bc3547de97de7d3bdd29bda9083d54c5521f0e9a69771c6c4326d331",
+    "metrics.json": "bb829d874beb2d7bf19d4717cc608d5ee57950de472eb6965906239b9a8abd6f",
+    "predictions.json": "83de154812b7b357122fb075224b0655f27c942c33bff8314964560929be11e2"
+  },
+  "yolact_r50": {
+    "resolved_config.json": "512c77e3a63a24e0f0f06f061db26eb699879235ac69ae89b484b781a473eab7",
+    "metrics.json": "5ae7b9697b0fb400daea07335f69663755508f304d3db3e4a7e2c8526c242feb",
+    "predictions.json": "19c5871c0efc9891f12e63c38bbcfad66f9f505f5e8726e46202e77ea6a39fc7"
+  },
+  "rtmdet_ins_tiny": {
+    "resolved_config.json": "c97b5a05ddc96584847037157cae37959e42285113e63d37fda30660cb87cc1b",
+    "metrics.json": "c7643172ceef9dc527a47d91098c03629023e2d11c9b90fe98da54a414dc547d",
+    "predictions.json": "3dc68f1946f53d13aab240adfe331779956a8f30a3d49db86207edd0f6e2bac1"
+  }
+}

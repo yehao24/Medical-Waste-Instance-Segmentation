@@ -1,0 +1,651 @@
+{
+  "dataset_type": "CocoDataset",
+  "data_root": "data/coco/",
+  "backend_args": null,
+  "train_pipeline": [
+    {
+      "type": "LoadImageFromFile",
+      "backend_args": null
+    },
+    {
+      "type": "LoadAnnotations",
+      "with_bbox": true,
+      "with_mask": true
+    },
+    {
+      "type": "RandomChoiceResize",
+      "scales": [
+        [
+          768,
+          512
+        ],
+        [
+          768,
+          480
+        ],
+        [
+          768,
+          448
+        ],
+        [
+          768,
+          416
+        ],
+        [
+          768,
+          384
+        ],
+        [
+          768,
+          352
+        ]
+      ],
+      "keep_ratio": true
+    },
+    {
+      "type": "RandomFlip",
+      "prob": 0.5
+    },
+    {
+      "type": "PackDetInputs"
+    }
+  ],
+  "test_pipeline": [
+    {
+      "type": "LoadImageFromFile",
+      "backend_args": null
+    },
+    {
+      "type": "Resize",
+      "scale": [
+        448,
+        768
+      ],
+      "keep_ratio": true
+    },
+    {
+      "type": "LoadAnnotations",
+      "with_bbox": true,
+      "with_mask": true
+    },
+    {
+      "type": "PackDetInputs",
+      "meta_keys": [
+        "img_id",
+        "img_path",
+        "ori_shape",
+        "img_shape",
+        "scale_factor"
+      ]
+    }
+  ],
+  "train_dataloader": {
+    "batch_size": 8,
+    "num_workers": 8,
+    "persistent_workers": true,
+    "sampler": {
+      "type": "DefaultSampler",
+      "shuffle": true
+    },
+    "batch_sampler": null,
+    "dataset": {
+      "type": "CocoDataset",
+      "data_root": "${MEDBIN_A05_DATASET}",
+      "ann_file": "${MEDBIN_COMPARISON_ROOT}/prepared_dataset/annotations/instances_train.json",
+      "data_prefix": {
+        "img": ""
+      },
+      "metainfo": {
+        "classes": [
+          "syringe",
+          "Bloody_objects",
+          "Electronic_thermometer",
+          "Mask",
+          "N95",
+          "Oxygen_cylinder",
+          "Radioactive_objects",
+          "bandage",
+          "blade",
+          "capsule",
+          "cotton_swab",
+          "covid_buffer",
+          "covid_buffer_box",
+          "covid_test_case",
+          "drug_packaging",
+          "gauze",
+          "glass_bottle",
+          "harris_uni_core",
+          "harris_uni_core_cap",
+          "iodine_swab",
+          "medical_gloves",
+          "medical_infusion_bag",
+          "mercury_thermometer",
+          "needle",
+          "paperbox",
+          "pill",
+          "plastic_medical_bag",
+          "plastic_medical_bottle",
+          "reagent_tube",
+          "reagent_tube_cap",
+          "scalpel",
+          "single_channel_pipette",
+          "transferpettor_glass",
+          "transferpettor_plastic",
+          "tweezer_metal",
+          "tweezer_plastic",
+          "unguent"
+        ]
+      },
+      "filter_cfg": {
+        "filter_empty_gt": false,
+        "min_size": 0
+      },
+      "test_mode": false,
+      "pipeline": [
+        {
+          "type": "LoadImageFromFile",
+          "backend_args": null
+        },
+        {
+          "type": "LoadAnnotations",
+          "with_bbox": true,
+          "with_mask": true
+        },
+        {
+          "type": "RandomChoiceResize",
+          "scales": [
+            [
+              768,
+              512
+            ],
+            [
+              768,
+              480
+            ],
+            [
+              768,
+              448
+            ],
+            [
+              768,
+              416
+            ],
+            [
+              768,
+              384
+            ],
+            [
+              768,
+              352
+            ]
+          ],
+          "keep_ratio": true
+        },
+        {
+          "type": "RandomFlip",
+          "prob": 0.5
+        },
+        {
+          "type": "PackDetInputs"
+        }
+      ]
+    }
+  },
+  "val_dataloader": {
+    "batch_size": 1,
+    "num_workers": 4,
+    "persistent_workers": true,
+    "sampler": {
+      "type": "DefaultSampler",
+      "shuffle": false
+    },
+    "batch_sampler": null,
+    "dataset": {
+      "type": "CocoDataset",
+      "data_root": "${MEDBIN_A05_DATASET}",
+      "ann_file": "${MEDBIN_COMPARISON_ROOT}/prepared_dataset/annotations/instances_val.json",
+      "data_prefix": {
+        "img": ""
+      },
+      "metainfo": {
+        "classes": [
+          "syringe",
+          "Bloody_objects",
+          "Electronic_thermometer",
+          "Mask",
+          "N95",
+          "Oxygen_cylinder",
+          "Radioactive_objects",
+          "bandage",
+          "blade",
+          "capsule",
+          "cotton_swab",
+          "covid_buffer",
+          "covid_buffer_box",
+          "covid_test_case",
+          "drug_packaging",
+          "gauze",
+          "glass_bottle",
+          "harris_uni_core",
+          "harris_uni_core_cap",
+          "iodine_swab",
+          "medical_gloves",
+          "medical_infusion_bag",
+          "mercury_thermometer",
+          "needle",
+          "paperbox",
+          "pill",
+          "plastic_medical_bag",
+          "plastic_medical_bottle",
+          "reagent_tube",
+          "reagent_tube_cap",
+          "scalpel",
+          "single_channel_pipette",
+          "transferpettor_glass",
+          "transferpettor_plastic",
+          "tweezer_metal",
+          "tweezer_plastic",
+          "unguent"
+        ]
+      },
+      "filter_cfg": null,
+      "test_mode": true,
+      "pipeline": [
+        {
+          "type": "LoadImageFromFile",
+          "backend_args": null
+        },
+        {
+          "type": "Resize",
+          "scale": [
+            448,
+            768
+          ],
+          "keep_ratio": true
+        },
+        {
+          "type": "LoadAnnotations",
+          "with_bbox": true,
+          "with_mask": true
+        },
+        {
+          "type": "FastCanvasMeta",
+          "max_side": 1280
+        },
+        {
+          "type": "PackDetInputs",
+          "meta_keys": [
+            "img_id",
+            "img_path",
+            "ori_shape",
+            "img_shape",
+            "scale_factor"
+          ]
+        }
+      ]
+    }
+  },
+  "test_dataloader": {
+    "batch_size": 1,
+    "num_workers": 4,
+    "persistent_workers": true,
+    "sampler": {
+      "type": "DefaultSampler",
+      "shuffle": false
+    },
+    "batch_sampler": null,
+    "dataset": {
+      "type": "CocoDataset",
+      "data_root": "${MEDBIN_A05_DATASET}",
+      "ann_file": "${MEDBIN_COMPARISON_ROOT}/prepared_dataset/annotations/instances_test.json",
+      "data_prefix": {
+        "img": ""
+      },
+      "metainfo": {
+        "classes": [
+          "syringe",
+          "Bloody_objects",
+          "Electronic_thermometer",
+          "Mask",
+          "N95",
+          "Oxygen_cylinder",
+          "Radioactive_objects",
+          "bandage",
+          "blade",
+          "capsule",
+          "cotton_swab",
+          "covid_buffer",
+          "covid_buffer_box",
+          "covid_test_case",
+          "drug_packaging",
+          "gauze",
+          "glass_bottle",
+          "harris_uni_core",
+          "harris_uni_core_cap",
+          "iodine_swab",
+          "medical_gloves",
+          "medical_infusion_bag",
+          "mercury_thermometer",
+          "needle",
+          "paperbox",
+          "pill",
+          "plastic_medical_bag",
+          "plastic_medical_bottle",
+          "reagent_tube",
+          "reagent_tube_cap",
+          "scalpel",
+          "single_channel_pipette",
+          "transferpettor_glass",
+          "transferpettor_plastic",
+          "tweezer_metal",
+          "tweezer_plastic",
+          "unguent"
+        ]
+      },
+      "filter_cfg": null,
+      "test_mode": true,
+      "pipeline": [
+        {
+          "type": "LoadImageFromFile",
+          "backend_args": null
+        },
+        {
+          "type": "Resize",
+          "scale": [
+            448,
+            768
+          ],
+          "keep_ratio": true
+        },
+        {
+          "type": "LoadAnnotations",
+          "with_bbox": true,
+          "with_mask": true
+        },
+        {
+          "type": "PackDetInputs",
+          "meta_keys": [
+            "img_id",
+            "img_path",
+            "ori_shape",
+            "img_shape",
+            "scale_factor"
+          ]
+        }
+      ]
+    }
+  },
+  "val_evaluator": {
+    "type": "SharedMaskAPMetric",
+    "ann_file": "${MEDBIN_COMPARISON_ROOT}/prepared_dataset/annotations/instances_val_fast1280.json"
+  },
+  "test_evaluator": {
+    "type": "SharedMaskAPMetric",
+    "ann_file": "${MEDBIN_COMPARISON_ROOT}/prepared_dataset/annotations/instances_test.json"
+  },
+  "train_cfg": {
+    "type": "EpochBasedTrainLoop",
+    "max_epochs": 200,
+    "val_interval": 1
+  },
+  "val_cfg": {
+    "type": "ValLoop"
+  },
+  "test_cfg": {
+    "type": "TestLoop"
+  },
+  "param_scheduler": [
+    {
+      "type": "LinearLR",
+      "start_factor": 0.01,
+      "begin": 0,
+      "end": 3,
+      "by_epoch": true,
+      "convert_to_iter_based": true
+    },
+    {
+      "type": "MultiStepLR",
+      "begin": 0,
+      "end": 200,
+      "by_epoch": true,
+      "milestones": [
+        160,
+        190
+      ],
+      "gamma": 0.1
+    }
+  ],
+  "optim_wrapper": {
+    "type": "AmpOptimWrapper",
+    "optimizer": {
+      "type": "SGD",
+      "lr": 0.01,
+      "weight_decay": 0.0001,
+      "momentum": 0.9
+    },
+    "clip_grad": {
+      "max_norm": 35,
+      "norm_type": 2
+    },
+    "loss_scale": "dynamic",
+    "accumulative_counts": 2
+  },
+  "auto_scale_lr": {
+    "enable": false,
+    "base_batch_size": 16
+  },
+  "default_scope": "mmdet",
+  "default_hooks": {
+    "timer": {
+      "type": "IterTimerHook"
+    },
+    "logger": {
+      "type": "LoggerHook",
+      "interval": 50
+    },
+    "param_scheduler": {
+      "type": "ParamSchedulerHook"
+    },
+    "checkpoint": {
+      "type": "CheckpointHook",
+      "interval": 1,
+      "save_last": true,
+      "save_best": "coco/segm_mAP",
+      "rule": "greater",
+      "max_keep_ckpts": 3
+    },
+    "sampler_seed": {
+      "type": "DistSamplerSeedHook"
+    },
+    "visualization": {
+      "type": "DetVisualizationHook"
+    }
+  },
+  "env_cfg": {
+    "cudnn_benchmark": false,
+    "mp_cfg": {
+      "mp_start_method": "fork",
+      "opencv_num_threads": 0
+    },
+    "dist_cfg": {
+      "backend": "nccl"
+    }
+  },
+  "vis_backends": [
+    {
+      "type": "LocalVisBackend"
+    }
+  ],
+  "visualizer": {
+    "type": "DetLocalVisualizer",
+    "vis_backends": [
+      {
+        "type": "LocalVisBackend"
+      }
+    ],
+    "name": "visualizer"
+  },
+  "log_processor": {
+    "type": "LogProcessor",
+    "window_size": 50,
+    "by_epoch": true
+  },
+  "log_level": "INFO",
+  "load_from": "${MEDBIN_COMPARISON_ROOT}/weights/solov2_light_r18_fpn_3x_coco_20220511_083717-75fa355b.pth",
+  "resume": false,
+  "model": {
+    "type": "SOLOv2",
+    "data_preprocessor": {
+      "type": "DetDataPreprocessor",
+      "mean": [
+        123.675,
+        116.28,
+        103.53
+      ],
+      "std": [
+        58.395,
+        57.12,
+        57.375
+      ],
+      "bgr_to_rgb": true,
+      "pad_mask": true,
+      "pad_size_divisor": 32
+    },
+    "backbone": {
+      "type": "ResNet",
+      "depth": 18,
+      "num_stages": 4,
+      "out_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "frozen_stages": 1,
+      "init_cfg": null,
+      "style": "pytorch"
+    },
+    "neck": {
+      "type": "FPN",
+      "in_channels": [
+        64,
+        128,
+        256,
+        512
+      ],
+      "out_channels": 256,
+      "start_level": 0,
+      "num_outs": 5
+    },
+    "mask_head": {
+      "type": "SOLOV2Head",
+      "num_classes": 37,
+      "in_channels": 256,
+      "feat_channels": 256,
+      "stacked_convs": 2,
+      "strides": [
+        8,
+        8,
+        16,
+        32,
+        32
+      ],
+      "scale_ranges": [
+        [
+          1,
+          56
+        ],
+        [
+          28,
+          112
+        ],
+        [
+          56,
+          224
+        ],
+        [
+          112,
+          448
+        ],
+        [
+          224,
+          896
+        ]
+      ],
+      "pos_scale": 0.2,
+      "num_grids": [
+        40,
+        36,
+        24,
+        16,
+        12
+      ],
+      "cls_down_index": 0,
+      "mask_feature_head": {
+        "feat_channels": 128,
+        "start_level": 0,
+        "end_level": 3,
+        "out_channels": 128,
+        "mask_stride": 4,
+        "norm_cfg": {
+          "type": "GN",
+          "num_groups": 32,
+          "requires_grad": true
+        }
+      },
+      "loss_mask": {
+        "type": "DiceLoss",
+        "use_sigmoid": true,
+        "loss_weight": 3.0
+      },
+      "loss_cls": {
+        "type": "FocalLoss",
+        "use_sigmoid": true,
+        "gamma": 2.0,
+        "alpha": 0.25,
+        "loss_weight": 1.0
+      }
+    },
+    "test_cfg": {
+      "nms_pre": 500,
+      "score_thr": 0.001,
+      "mask_thr": 0.5,
+      "filter_thr": 0.05,
+      "kernel": "gaussian",
+      "sigma": 2.0,
+      "max_per_img": 300
+    }
+  },
+  "max_epochs": 200,
+  "work_dir": "${MEDBIN_COMPARISON_ROOT}/results/solov2_light_r18/seed2026",
+  "custom_imports": {
+    "imports": [
+      "mmdet_shared_metric",
+      "mmdet_progress"
+    ],
+    "allow_failed_imports": false
+  },
+  "randomness": {
+    "seed": 2026,
+    "deterministic": true,
+    "diff_rank_seed": false
+  },
+  "custom_hooks": [
+    {
+      "type": "MaskMemoryHook"
+    },
+    {
+      "type": "ComparisonProgressHook"
+    },
+    {
+      "type": "ResumeValidationHook"
+    },
+    {
+      "type": "EarlyStoppingHook",
+      "monitor": "coco/segm_mAP",
+      "rule": "greater",
+      "patience": 50,
+      "min_delta": 0.0
+    }
+  ]
+}

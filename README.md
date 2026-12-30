@@ -1,8 +1,8 @@
 # 医疗废物实例分割
 
-本仓库提供医疗废物实例分割的训练代码、评价工具、结果数据和人工复核原型。研究基于 MedBin 的 37 个有效类别，按源图组划分数据，比较 YOLO26-M/1024 的三种训练数据策略。首批材料包含主实验和跨模型比较的汇总结果。10 个参照配置的最终运行代码和逐图预测仍在核验中。此版本不含原图、完整标注、预测掩膜或模型权重。
+本仓库提供医疗废物实例分割的训练代码、评价工具、结果数据和人工复核原型。研究基于 MedBin 的 37 个有效类别，按源图组划分数据，比较 YOLO26-M/1024 的三种训练数据策略。9 次主实验和 7 个 MMDetection 参照模型已用保存的预测复算。另 3 个 YOLO11 配置已有汇总结果，原始运行文件仍待核验。仓库不含原图、完整标注、预测掩膜或模型权重。
 
-[训练与分组](code/) · [实验配置](config/) · [结果数据](results/) · [核验工具](tools/) · [人工复核原型](GUI/)
+[训练与分组](code/) · [跨模型对比](code/comparison/) · [实验配置](config/) · [结果数据](results/) · [核验工具](tools/) · [人工复核原型](GUI/)
 
 ## 直接复算表中统计量
 
@@ -27,7 +27,7 @@ python -B tools/summarize.py
 | 数据组成与分组 | `config/data_summary.json`、`split_ids.csv`、`category_mapping.json`、`class_distribution.csv`、`classes.yaml` |
 | 训练与增强 | `code/medbin_group_split.py`、`code/training/`、`config/training.json` |
 | 表 S7、S8 与验证曲线 | `results/global_raw.csv`、`validation_curves.csv`、`tools/summarize.py` |
-| 表 S5、S9 的对比结果 | `results/comparison_seed2026.csv`，最终运行配置待核实 |
+| 表 S5、S9 的对比结果 | [11 行结果](results/comparison_seed2026.csv)、[7 个 MMDetection 运行配置](config/mmdet/runs.json)、[训练与复算](code/comparison/) |
 | 表 S10–S12 与路径混淆矩阵 | `results/groups_raw.csv`、`per_class_raw.csv`、`routes_raw.csv`、`route_counts_seed2026.json` |
 | 图 5 的 Grad-CAM++ 案例 | `code/gradcam/`、`results/gradcam_cases.csv`。沿用开发时的 Figure4 文件名 |
 | 图 6 与表 S13 的 GUI | `GUI/`、`results/gui_validation.csv`、`gui_threshold_sweep.csv` |
@@ -59,7 +59,17 @@ python -B tools/verify_diagnostics.py --dataset-root /path/to/yolo_seg_repair --
 
 脚本用旧标注恢复预测 ID，再按图像文件名、大小和类别名对齐，使用重建并校验的统一标注评分。两个标注 SHA-256 见 `config/test_protocol.json`。Mask AP 使用置信度下限 0.001、每图最多 300 个预测。固定工作点为置信度 0.25、掩膜 IoU 0.50。路径评价先做类别无关的匹配，再映射到 R0–R7。矩阵行表示预测，列表示真实路径。
 
-已在已有预测上核对 9 次主实验的全局、逐类和诊断组结果，以及 seed 2026 的 3 份主实验路径计数矩阵。没有重训、重跑十个对比模型或完整复算路径阈值敏感性分析。只有结果表时仍可复算统计量。
+已用保存的预测核对 9 次主实验的全局、逐类和诊断组结果，以及 seed 2026 的 3 份主实验路径计数矩阵。尚未完整复算路径阈值敏感性分析。
+
+## 复核跨模型比较
+
+[七个 MMDetection 对照实验](code/comparison/)提供训练笔记、实际运行配置、初始化权重来源及校验工具。验证集用 fast1280 Mask AP@100 选取最佳权重，正式测试用原图坐标下的 Mask AP@300。YOLACT 历史训练在第 1 轮后切换过精度，详见运行说明。
+
+使用原始配置、测试预测和指标文件，可以在相同的核验环境中运行下列命令。七组测试结果的六项指标、TP/FP/FN 和路径矩阵均已核对，未重训或重新推理。YOLO11-S/640、YOLO11-M/640 和 YOLO11-M/1024 尚未纳入该检查。
+
+```sh
+python -B tools/verify_comparison.py --dataset-root /path/to/yolo_seg_repair --results-root /path/to/original/results
+```
 
 ## 可视化和 GUI
 

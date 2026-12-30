@@ -1,0 +1,53 @@
+{
+  "artifacts": [
+    {
+      "id": "mask_rcnn_r50",
+      "url": "https://download.openmmlab.com/mmdetection/v2.0/mask_rcnn/mask_rcnn_r50_caffe_fpn_mstrain-poly_3x_coco/mask_rcnn_r50_caffe_fpn_mstrain-poly_3x_coco_bbox_mAP-0.408__segm_mAP-0.37_20200504_163245-42aa3d00.pth",
+      "filename": "mask_rcnn_r50_caffe_fpn_mstrain-poly_3x_coco_bbox_mAP-0.408__segm_mAP-0.37_20200504_163245-42aa3d00.pth",
+      "sha256": "42aa3d0009d2ed454406c1270bba9da70f6e5c7a6a96fa447fd568302bf700d1",
+      "official_config": "configs/mask_rcnn/mask-rcnn_r50-caffe_fpn_ms-poly-3x_coco.py"
+    },
+    {
+      "id": "cascade_mask_rcnn_r50",
+      "url": "https://download.openmmlab.com/mmdetection/v2.0/cascade_rcnn/cascade_mask_rcnn_r50_fpn_20e_coco/cascade_mask_rcnn_r50_fpn_20e_coco_bbox_mAP-0.419__segm_mAP-0.365_20200504_174711-4af8e66e.pth",
+      "filename": "cascade_mask_rcnn_r50_fpn_20e_coco_bbox_mAP-0.419__segm_mAP-0.365_20200504_174711-4af8e66e.pth",
+      "sha256": "4af8e66eac50a225d33bf91eaa134c8b5de659e5a8e3a393e331ba111758247d",
+      "official_config": "configs/cascade_rcnn/cascade-mask-rcnn_r50_fpn_20e_coco.py"
+    },
+    {
+      "id": "solov2_r50",
+      "url": "https://download.openmmlab.com/mmdetection/v2.0/solov2/solov2_r50_fpn_3x_coco/solov2_r50_fpn_3x_coco_20220512_125856-fed092d4.pth",
+      "filename": "solov2_r50_fpn_3x_coco_20220512_125856-fed092d4.pth",
+      "sha256": "fed092d42be40a73a5ae4fabba19faef5a9f76f06688f3863e595ca6f2d060c6",
+      "official_config": "configs/solov2/solov2_r50_fpn_ms-3x_coco.py"
+    },
+    {
+      "id": "solov2_light_r18",
+      "url": "https://download.openmmlab.com/mmdetection/v2.0/solov2/solov2_light_r18_fpn_3x_coco/solov2_light_r18_fpn_3x_coco_20220511_083717-75fa355b.pth",
+      "filename": "solov2_light_r18_fpn_3x_coco_20220511_083717-75fa355b.pth",
+      "sha256": "75fa355b6020848bf77488f8421f1588bc1d984e0fef8f40972102f2527d8027",
+      "official_config": "configs/solov2/solov2-light_r18_fpn_ms-3x_coco.py"
+    },
+    {
+      "id": "queryinst_r50",
+      "url": "https://download.openmmlab.com/mmdetection/v2.0/queryinst/queryinst_r50_fpn_1x_coco/queryinst_r50_fpn_1x_coco_20210907_084916-5a8f1998.pth",
+      "filename": "queryinst_r50_fpn_1x_coco_20210907_084916-5a8f1998.pth",
+      "sha256": "5a8f1998d0acb4a5067da41ca38ce80d77986f965c68210456401d1e9eb5f645",
+      "official_config": "configs/queryinst/queryinst_r50_fpn_1x_coco.py"
+    },
+    {
+      "id": "yolact_r50",
+      "url": "https://download.openmmlab.com/mmdetection/v2.0/yolact/yolact_r50_1x8_coco/yolact_r50_1x8_coco_20200908-f38d58df.pth",
+      "filename": "yolact_r50_1x8_coco_20200908-f38d58df.pth",
+      "sha256": "f38d58dfe6e3ead8c617a919c68ba9b3306cab4661e1e1669fa6c343f56652b8",
+      "official_config": "configs/yolact/yolact_r50_1xb8-55e_coco.py"
+    },
+    {
+      "id": "rtmdet_ins_tiny",
+      "url": "https://download.openmmlab.com/mmdetection/v3.0/rtmdet/rtmdet-ins_tiny_8xb32-300e_coco/rtmdet-ins_tiny_8xb32-300e_coco_20221130_151727-ec670f7e.pth",
+      "filename": "rtmdet-ins_tiny_8xb32-300e_coco_20221130_151727-ec670f7e.pth",
+      "sha256": "ec670f7ee9e20bd7931e15f15b7016f7fe531baaab81f2e6153382d046111885",
+      "official_config": "configs/rtmdet/rtmdet-ins_tiny_8xb32-300e_coco.py"
+    }
+  ]
+}
