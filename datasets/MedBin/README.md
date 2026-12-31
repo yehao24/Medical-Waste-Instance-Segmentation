@@ -1,31 +1,28 @@
-# MedBin 原始实例分割标注
+# MedBin 原始标注
 
-[下载 COCO JSON](https://raw.githubusercontent.com/yehao24/Medical-Waste-Instance-Segmentation/main/datasets/MedBin/train/_annotations.coco.json) · [文件记录](train/_annotations.coco.json) · [论文划分](../../config/split_ids.csv) · [类别映射](../../config/category_mapping.json)
+[下载 COCO JSON](https://raw.githubusercontent.com/yehao24/Medical-Waste-Instance-Segmentation/main/datasets/MedBin/train/_annotations.coco.json) · [划分清单](../../config/split_ids.csv) · [类别映射](../../config/category_mapping.json) · [类别分布](../../config/class_distribution.csv)
 
-这里保留了 `MedBin_dataset.coco-segmentation.zip` 中 `train/_annotations.coco.json` 的原始字节。文件含图像记录、类别、边界框和分割多边形。图像文件需另行取得。源包许可字段为 `Unknown`，未指定数据许可。仓库的代码许可不为这些标注另行指定许可。
+[原始文件](train/_annotations.coco.json)包含 2,119 张图的边界框和分割多边形。COCO 类别 1–37 对应 YOLO 类别 0–36，原始类别 0 没有实例。
 
-| 核对项 | 值 |
-| --- | --- |
-| 文件字节数 | 12,330,776 |
-| SHA-256 | `b53464ce10d825ccf53e0489890290d8598594fa5868d5f87c215d9d64595cce` |
-| 记录的图像数 | 2,119 |
-| 标注实例数 | 7,038 |
-| 声明类别数 | 38，其中 ID 0 没有实例，实际使用 37 类 |
+## 论文划分
 
-## 如何对应论文数据
+源包的 `train/` 包含全部图像。将 COCO 的 `images[].id` 或 `annotations[].image_id` 与 `split_ids.csv` 的 `image_id` 对齐，按 `split` 读取论文划分。
 
-源包将所有图像统一放在 `train/` 下。这个目录名来自原始导出，包含论文使用的训练、验证和测试三部分。请将 COCO 的 `images[].id` 或 `annotations[].image_id` 与 `config/split_ids.csv` 的 `image_id` 对齐，按 `split` 选取样本。
-
-| 论文划分 | 图像 | 实例 |
+| 划分 | 图像 | 实例 |
 | --- | ---: | ---: |
 | 训练 | 1,691 | 5,692 |
 | 验证 | 214 | 660 |
 | 测试 | 214 | 686 |
+| 合计 | 2,119 | 7,038 |
 
-原始类别名称及编号保持不变。训练使用的 YOLO 类别编号为 0–36，详见[类别分布](../../config/class_distribution.csv)。统一评测使用按处理后图像和标签重建的测试标注，操作见[重建说明](../../tools/README_zh.md)。请勿将整份原始标注作为测试集真值。
+## 生成训练数据
 
-从仓库根目录可用 Python 检查下载内容。
+准备含图像的 MedBin 源包，核对[源包摘要](../../config/data_summary.json)。安装 Pillow 后在仓库根目录运行，输出路径须为新目录。
 
 ```sh
-python -c "from pathlib import Path; import hashlib; print(hashlib.sha256(Path('datasets/MedBin/train/_annotations.coco.json').read_bytes()).hexdigest())"
+python code/medbin_group_split.py --source-zip /path/to/MedBin_dataset.coco-segmentation.zip --output /path/to/yolo_seg_repair --seed 2026 --attempts 100
 ```
+
+脚本按 1,786 个源图组划分数据。测试集标注的生成步骤见[复算指南](../../tools/README_zh.md)。
+
+原始 JSON 的 SHA-256 为 `b53464ce10d825ccf53e0489890290d8598594fa5868d5f87c215d9d64595cce`。源包许可字段为 `Unknown`。

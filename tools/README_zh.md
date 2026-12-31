@@ -1,34 +1,44 @@
-# 重建论文统一评测所用的测试集标注
+# 测试标注与指标复算
 
-`rebuild_test_gt.py` 将已划分的 YOLO 测试集多边形转换为 COCO 实例标注，并核对论文统一评测记录中的 SHA-256。默认只在内存中校验。脚本不下载数据、不修改源文件，也不运行模型或计算论文指标。
+在仓库根目录使用 Python 3.11。将示例中的 `data1/yolo_seg_repair` 换成[分组和方向校正后的数据目录](../datasets/MedBin/)，其中 `images/test/` 和 `labels/test/` 按文件名配对。
 
-## 输入
-
-- `--dataset-root` 指向已完成源图分组划分和方向校正的数据目录。其下应有 `images/test/` 和 `labels/test/`，图像和同名的 YOLO 分割标签逐一对应。
-- `--classes-yaml` 指向 A05-1 训练数据的 YAML。脚本仅读取 `names` 和 `nc`，按原始 0 至 36 的类别顺序转换成 COCO 的 1 至 37。
-
-仓库附有[完整数据集的原始 COCO 标注](../datasets/MedBin/README.md)。本工具使用划分和方向校正后的测试图像与 YOLO 标签。图像需另行取得。
-
-## 运行
-
-已验证环境为 Python 3.11.0、NumPy 1.26.4、Pillow 11.3.0、PyYAML 6.0.3 和 pycocotools 2.0.11。在已有这些依赖的环境中，从包含 `tools/` 的目录运行下列示例。将两个输入路径换成实际位置。
+## 重建测试标注
 
 ```sh
-python -B tools/rebuild_test_gt.py --dataset-root data1/yolo_seg_repair --classes-yaml data1/yolo_seg_repair_aug_a05_1_small_danger_cp_lite_v1/medbin_repair_aug_a05_1_small_danger_cp_lite_v1.yaml
+python -m pip install -r tools/requirements.txt
+python tools/rebuild_test_gt.py --dataset-root data1/yolo_seg_repair --classes-yaml config/classes.yaml
 ```
 
-如需保存，在命令末尾追加 `--output instances_test.json`。只有数量和 SHA-256 全部通过校验才会创建文件。父目录必须存在，目标文件必须尚不存在。将输出保存在本地数据目录，避免把标注提交至代码仓库。
+脚本按[类别顺序](../config/classes.yaml)将 YOLO 多边形转为 COCO 标注，校验 214 张图、686 个实例、37 类及 [SHA-256](../config/test_protocol.json)。默认在内存中运行。追加 `--output instances_test.json` 可在已有目录下创建新文件。
 
-## 核对结果
+## 主实验
 
-| 项目 | 预期值 |
-| --- | --- |
-| 测试图像 | 214 |
-| 实例 | 686 |
-| 类别 | 37 |
-| JSON 字节数 | 3,888,282 |
-| SHA-256 | `48ecf4b6307fff37f6ecab8e9f1119bc5a369e942fef03ff07a90f132a68aced` |
+按[命名规则](verify_main.md)准备 9 份预测文件。`--old-gt` 指向用于对齐预测 ID 的旧标注。脚本自动重建测试标注并评分。
 
-该摘要对应 `unified_evaluation.json` 中的 `gt_sha256`。早期导出的 `annotations/instances_test.json` 对应 `old_gt_sha256`，即使样本数一致也不能互换。脚本保留大小写敏感的文件顺序、原始轮廓点、掩膜面积与边界框计算方式，并固定 UTF-8 编码和 LF 换行。校验失败时请检查数据版本、文件名、图像尺寸、标签精度和类别顺序。
+```sh
+python tools/verify_main.py --dataset-root data1/yolo_seg_repair --classes-yaml config/classes.yaml --old-gt /path/to/old/instances_test.json --predictions /path/to/predictions
+```
 
-SHA-256 一致只验证生成的标注文件。原图像素、模型预测、训练权重和评价结果需要另行核对。
+以下脚本使用相同参数。
+
+- [verify_diagnostics.py](verify_diagnostics.py) 复算逐类和诊断组指标。
+- [verify_routes.py](verify_routes.py) 复算掩膜 IoU 为 0.50 和 0.75 时的路径指标。
+
+## 跨模型比较
+
+按[结果表](../results/comparison_seed2026.csv)中的 `model_id` 组织文件。每个 `<model_id>/seed2026/` 目录需包含保留原路径的运行配置，以及 `evaluation/test/` 下的 `metrics.json` 和 `predictions.json`。
+
+| 结果目录 | 原始配置 | 文件摘要 |
+| --- | --- | --- |
+| `--results-root` | `resolved_config.json` | [MMDetection](../results/mmdet_hashes.json) |
+| `--yolo11-root` | `args.yaml` | [YOLO11](../results/yolo11_hashes.json) |
+
+```sh
+python tools/verify_comparison.py --dataset-root data1/yolo_seg_repair --results-root /path/to/mmdet/results --yolo11-root /path/to/yolo11/results
+```
+
+省略 `--yolo11-root` 时只核对 7 组 MMDetection。
+
+## 评分参数
+
+按[统一 COCO 协议](../config/test_protocol.json)计算 Mask AP，每图最多 300 个预测，置信度下限 0.001。精确率、召回率和 F1 使用置信度 0.25、掩膜 IoU 0.50。
