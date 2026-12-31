@@ -1,8 +1,8 @@
 # 医疗废物实例分割
 
-本仓库提供医疗废物实例分割的训练代码、评价工具、结果数据和人工复核原型。研究基于 MedBin 的 37 个有效类别，按源图组划分数据，比较 YOLO26-M/1024 的三种训练数据策略。已用保存的测试预测复算 9 次主实验与 10 个外部对照配置，后者包括 7 个 MMDetection 和 3 个 YOLO11 配置。仓库不含原图、完整标注、预测掩膜或模型权重。
+本仓库提供医疗废物实例分割的训练代码、评价工具、结果数据和人工复核原型。研究基于 MedBin 的 37 个有效类别，按源图组划分数据，比较 YOLO26-M/1024 的三种训练数据策略。已用保存的测试预测复算 9 次主实验与 10 个外部对照配置，后者包括 7 个 MMDetection 和 3 个 YOLO11 配置。仓库提供 [MedBin 原始 COCO 标注](datasets/MedBin/)，不含原始图像、逐图预测或模型权重。
 
-[训练与分组](code/) · [MMDetection](code/comparison/) · [YOLO11](code/comparison/yolo11/) · [实验配置](config/) · [结果数据](results/) · [核验工具](tools/) · [人工复核原型](GUI/)
+[原始标注下载](https://raw.githubusercontent.com/yehao24/Medical-Waste-Instance-Segmentation/main/datasets/MedBin/train/_annotations.coco.json) · [训练与分组](code/) · [MMDetection](code/comparison/) · [YOLO11](code/comparison/yolo11/) · [实验配置](config/) · [结果数据](results/) · [核验工具](tools/) · [人工复核原型](GUI/)
 
 ## 直接复算表中统计量
 
@@ -35,7 +35,9 @@ python -B tools/summarize.py
 
 ## 数据与训练
 
-请通过获准渠道取得与 `config/data_summary.json` 中 SHA-256 相符的 MedBin 源包。源包中的许可标记为 Unknown。再分发范围尚未确认。仓库代码的许可信息见 [LICENSE](LICENSE)、[MMDetection 与 Detectron2 来源说明](code/comparison/licenses/README.md)和 [YOLO11 来源说明](code/comparison/licenses/YOLO11.md)。MedBin 数据、第三方依赖及模型权重分别遵循其适用的许可条件。
+[MedBin 原始标注](datasets/MedBin/train/_annotations.coco.json)包含 2,119 张图像的记录和 7,038 个实例。源包中的 `train/` 覆盖了全部图像，论文采用的划分见[标注说明](datasets/MedBin/README.md)。标注的许可字段为 `Unknown`。
+
+训练还需通过获准渠道取得与 `config/data_summary.json` 中 SHA-256 相符、含图像的 MedBin 源包。仓库代码的许可信息见 [LICENSE](LICENSE)、[MMDetection 与 Detectron2 来源说明](code/comparison/licenses/README.md)和 [YOLO11 来源说明](code/comparison/licenses/YOLO11.md)。MedBin 数据、第三方依赖及模型权重分别遵循其适用的许可条件。
 
 ```sh
 python -B -m unittest discover -s code/tests
